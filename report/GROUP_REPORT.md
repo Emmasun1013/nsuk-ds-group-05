@@ -34,13 +34,23 @@
 ## 3. Exploratory analysis *(Member 2)*
 *Describe the distribution of yield (mean, SD, range) and your 3–5 key findings from Part 3, each with a number. Include at least one figure. Discuss the curved rainfall relationship and what the gender comparison tables showed.*
 
-![Figure X: …](../figures/…)
+![Figure 1: Mean yam yield by seed source and staking status, with 95% confidence intervals](../figures/fig1_yield_by_seed_and_staking.png)
 
 ## 4. Hypothesis tests *(Member 3)*
 *Report H1 (staking, Welch's t-test), H2 (cooperative × credit, chi-square) and H3 (gender, t-test) in APA style with effect sizes and confidence intervals. Example:*
 > *Farms that staked their vines had a higher mean yield than farms that did not (difference = __ t/ha, 95% CI [__, __]), Welch's t = __, p < .001, Cohen's d = __.*
 
-*Include Table 1 (descriptive statistics by staking).*
+**Table 1. Descriptive statistics by staking practice**
+
+| Variable | No staking: Mean | No staking: SD | Staking: Mean | Staking: SD |
+|---|---:|---:|---:|---:|
+| Yam yield (t/ha) | 8.83 | 2.84 | 10.46 | 2.81 |
+| Fertiliser (kg/ha) | 108.84 | 86.26 | 109.46 | 90.64 |
+| Farm size (ha) | 1.43 | 1.84 | 1.40 | 0.94 |
+| Weeding count | 2.48 | 0.86 | 2.48 | 0.86 |
+| Extension visits | 1.11 | 1.28 | 1.55 | 1.48 |
+
+*Note: Values are means and standard deviations (SD).* 
 
 ## 5. Regression analysis *(Member 3)*
 *Which variables were in the model, how many rows were used (and why fewer than the cleaned total), and the adjusted R². Interpret the 4–6 most important coefficients with their 95% CIs (direction, size, unit). Explain what the squared terms show. **Discuss the gender gap:** raw difference vs adjusted difference, and what this suggests. Include Figure 2 (coefficient plot). Mention the assumption checks.*
