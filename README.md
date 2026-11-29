@@ -5,24 +5,26 @@
 
 ## 📌 About our project *(groups: complete this section in your own repository)*
 
-> Delete this grey note once you've filled the section in. Everything under **📘 Assignment instructions** can stay as it is.
-
-| | |
 |---|---|
-| **Group** | Group ___ |
-| **Live app** | *(optional: paste your Streamlit Community Cloud link)* |
+| **Group** | Group 05 |
+| **Live app** | Not publicly deployed; runs locally using Streamlit. |
 | **Report** | [`report/GROUP_REPORT.md`](report/GROUP_REPORT.md) |
 
 | Member | GitHub username | Role | Parts |
 |---|---|---|---|
-| | @ | Coordinator + Data lead | Parts 1–2 |
-| | @ | Visualisation lead | Parts 3 and 7 |
-| | @ | Statistics lead | Parts 4–5 |
-| | @ | Machine-learning lead | Part 6 |
-| | @ | App lead | Parts 8–9 |
+| Emmanuel Sunday | @Emmasun1013 | Coordinator + Data lead | Parts 1–2 |
+| Okirigwe Edwin Akpa | @Okiwino | Visualisation lead | Parts 3 and 7 |
+| Idenyi David Madu | @David-2020133 | Statistics lead | Parts 4–5 |
+| Khadijat Umar Hassan | @Khadijatumarhassan | Machine-learning lead | Part 6 |
+| Terungwa Atume | @atume4 | App lead | Parts 8–9 |
 
 **Our key findings (3–5 bullet points with numbers):**
-- …
+- The cleaned dataset contained 2,360 farm records, compared with 2,436 records in the original dataset.
+- Farms practising vine staking had a higher mean yield (10.46 t/ha) than farms not practising staking (8.83 t/ha).
+- Cooperative members had greater access to credit (40.8%) than non-members (14.6%).
+
+- Linear regression achieved the best five-fold cross-validation performance, with a mean R² of 0.629 and MAE of 1.426 t/ha. 
+- Mean yield varied across the 13 LGAs, from 7.94 t/ha in Kokona to 11.10 t/ha in Akwanga.
 
 **How to run our work:** see [Step 4](#step-4--everyone-set-up-python-on-your-laptop), then open `notebooks/group_project.ipynb` and click **Run All**, then `streamlit run app/streamlit_app.py`.
 

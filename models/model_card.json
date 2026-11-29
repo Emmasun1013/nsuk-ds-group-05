@@ -1,5 +1,5 @@
 {
-  "group": "Group 05",
+  "group": "GROUP_05",
   "model": "LinearRegression",
   "target": "yield_t_per_ha",
   "numeric_features": [
@@ -164,7 +164,7 @@
       "Yes"
     ]
   },
-  "trained_at": "2026-11-27T17:44:05+00:00",
+  "trained_at": "2026-11-29T06:36:37+00:00",
   "python": "3.14.2",
   "scikit_learn": "1.9.1",
   "data_note": "Trained on SYNTHETIC teaching data. Do not use for real farm decisions.",

@@ -36,17 +36,17 @@ st.set_page_config(page_title="Yam Yield Predictor", page_icon="🍠", layout="w
 # ============================================================================
 # TODO 1: Type your group name between the quotes, e.g. "Group 03"
 # ============================================================================
-GROUP_NAME = "Group ___"
+GROUP_NAME = "Group 05"
 
 # ============================================================================
 # TODO 2: Type the names of the five members of your group
 # ============================================================================
 TEAM = [
-    "Member 1 name (Data lead)",
-    "Member 2 name (Visualisation lead)",
-    "Member 3 name (Statistics lead)",
-    "Member 4 name (ML lead)",
-    "Member 5 name (App lead)",
+    "Member 1 Emmanuel Sunday (Data lead)",
+    "Member 2 Okirigwe Edwin Akpa (Visualisation lead)",
+    "Member 3 Idenyi David Madu (Statistics lead)",
+    "Member 4 Khadijat Umar Hassan (ML lead)",
+    "Member 5 Terungwa Atume (App lead)",
 ]
 
 
@@ -77,7 +77,7 @@ st.title(f"🍠 Yam Yield Predictor · {GROUP_NAME}")
 # TODO 3: Add a one-sentence description of the app under the title.
 # 💡 Hint: delete the # at the start of the next line and change the text if you like
 # ============================================================================
-# st.caption("Predicts the yam yield (tonnes per hectare) of a farm in Nasarawa State from its practices. Trained on SYNTHETIC data for teaching.")
+st.caption("Predicts the yam yield (tonnes per hectare) of a farm in Nasarawa State from its practices. Trained on SYNTHETIC data for teaching.")
 
 with st.sidebar:
     st.header("👥 Our team")
@@ -95,7 +95,12 @@ if not MODEL_PATH.exists() or not PROCESSED_PATH.exists():
 model, card = get_model()
 data = get_data()
 
-tab_predict, tab_explore, tab_about = st.tabs(["🔮 Predict one farm", "📊 Explore the data", "ℹ️ About the model"])
+tab_predict, tab_explore, tab_about, tab_lga = st.tabs([
+    "🔮 Predict one farm",
+    "📊 Explore the data",
+    "ℹ️ About the model",
+    "🏆 LGA ranking"
+])
 
 
 # ============================================================================
@@ -135,7 +140,7 @@ with tab_predict:
         # model.predict(...) returns a list with one number in it; [0] takes that number.
         # 💡 Hint: delete the # at the start of the next line
         # ====================================================================
-        # prediction = float(model.predict(farm)[0])
+        prediction = float(model.predict(farm)[0])
 
         if prediction is None:
             st.info("👋 Complete **TODO 4** in `app/streamlit_app.py` to see the prediction.")
@@ -143,17 +148,11 @@ with tab_predict:
             average = float(data[TARGET].mean())
             c1, c2, c3 = st.columns(3)
 
-            # ================================================================
-            # TODO 5: Show the prediction as a big number with c1.metric(label, value, change)
-            # 💡 Hint: c1.metric("Predicted yield", f"{prediction:.1f} t/ha", f"{prediction - average:+.1f} t/ha vs average")
+            c1.metric("Predicted yield", f"{prediction:.1f} t/ha", f"{prediction - average:+.1f} t/ha vs average")
             # ================================================================
 
 
-            # ================================================================
-            # TODO 6: Show the expected TOTAL harvest of this farm in tonnes.
-            # Total harvest = predicted yield (t/ha) x farm size (ha) = prediction * inputs["farm_size_ha"]
-            # 💡 Hint: c2.metric("Expected harvest for this farm", f"{prediction * inputs['farm_size_ha']:.1f} tonnes")
-            # ================================================================
+            c2.metric("Expected harvest for this farm", f"{prediction * inputs['farm_size_ha']:.1f} tonnes")
 
 
             c3.metric("Typical error (test MAE)", f"± {card['test_metrics']['MAE']:.1f} t/ha")
@@ -180,7 +179,7 @@ with tab_explore:
     # TODO 7: Let the user choose which column to compare, using a dropdown.
     # 💡 Hint: delete the # at the start of the next line
     # ========================================================================
-    # group_col = st.selectbox("Compare average yield by", card["categorical_features"], format_func=nice)
+    group_col = st.selectbox("Compare average yield by", card["categorical_features"], format_func=nice)
 
     if group_col is None:
         st.info("👋 Complete **TODO 7** in `app/streamlit_app.py` to show the chart.")
@@ -205,9 +204,9 @@ with tab_about:
     # ========================================================================
     # TODO 8: Show the model's three test-set scores with st.metric.
     # 💡 Hint: type these three lines (without the #):
-    #   c1.metric("R² (test set)", f"{m['R2']:.2f}")
-    #   c2.metric("MAE", f"{m['MAE']:.2f} t/ha")
-    #   c3.metric("RMSE", f"{m['RMSE']:.2f} t/ha")
+    c1.metric("R² (test set)", f"{m['R2']:.2f}")
+    c2.metric("MAE", f"{m['MAE']:.2f} t/ha")
+    c3.metric("RMSE", f"{m['RMSE']:.2f} t/ha")
     # ========================================================================
 
 
@@ -226,3 +225,28 @@ with tab_about:
 #    and a table of the mean yield per LGA from `data`, sorted from highest to lowest."
 # Read the code it suggests BEFORE pasting it in. Do you understand every line?
 # ============================================================================
+
+# TAB 4: Rank LGAs by mean yam yield
+with tab_lga:
+    st.subheader("Average yam yield by LGA")
+
+    ranking = (
+        data.groupby("lga")[TARGET]
+        .agg(mean_yield="mean", farms="count")
+        .reset_index()
+        .sort_values("mean_yield", ascending=False)
+    )
+
+    st.bar_chart(ranking, x="lga", y="mean_yield")
+
+    st.subheader("LGA yield ranking table")
+
+    st.dataframe(
+        ranking.rename(columns={
+            "lga": "LGA",
+            "mean_yield": "Mean yield (t/ha)",
+            "farms": "Number of farms"
+        }),
+        use_container_width=True,
+        hide_index=True
+    )
