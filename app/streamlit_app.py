@@ -42,8 +42,8 @@ GROUP_NAME = "Group 05"
 # TODO 2: Type the names of the five members of your group
 # ============================================================================
 TEAM = [
-    "Member 1 Emmanuel Sunday (Data lead / App Lead/ Statistics Lead)",
-    "Member 2 Okirigwe Edwin Akpa (Visualisation lead)",
+    "Member 1 Emmanuel Sunday (Data / App / Statistics Lead)",
+    "Member 2 Okirigwe git add .Edwin Akpa (Visualisation lead)",
     "Member 4 Khadijat Umar Hassan (ML lead)",
 
 ]
