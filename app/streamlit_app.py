@@ -44,9 +44,9 @@ GROUP_NAME = "Group 05"
 TEAM = [
     "Member 1 Emmanuel Sunday (Data lead)",
     "Member 2 Okirigwe Edwin Akpa (Visualisation lead)",
-    "Member 3 Idenyi David Madu (Statistics lead)",
+    "Member 3 (Statistics lead)",
     "Member 4 Khadijat Umar Hassan (ML lead)",
-    "Member 5 Terungwa Atume (App lead)",
+    "Member 5 (App lead)",
 ]
 
 
